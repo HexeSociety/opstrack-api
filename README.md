@@ -1,5 +1,6 @@
 # OpsTrack API
-![CI](https://github.com/HexeSociety/opstrack-api/actions/workflows/ci.yml/badge.svg)
+
+[![CI](https://github.com/HexeSociety/opstrack-api/actions/workflows/ci.yml/badge.svg)](https://github.com/HexeSociety/opstrack-api/actions/workflows/ci.yml/badge.svg)
 
 A **OpsTrack API** é uma API desenvolvida em Python com Flask para simular o gerenciamento de chamados e informações de um serviço. O projeto também utiliza ferramentas de qualidade de código para manter um padrão durante o desenvolvimento.
 
@@ -13,7 +14,7 @@ Antes de começar, é necessário ter instalado:
 
 Para verificar se estão instalados:
 
-```bash
+```
 python --version
 git --version
 ```
@@ -22,13 +23,13 @@ git --version
 
 ### 1. Clone o repositório
 
-```bash
+```
 git clone https://github.com/matvieira7/opstrack-api.git
 ```
 
 ### 2. Acesse a pasta do projeto
 
-```bash
+```
 cd opstrack-api
 ```
 
@@ -36,7 +37,7 @@ cd opstrack-api
 
 No Windows:
 
-```powershell
+```
 python -m venv venv
 ```
 
@@ -44,31 +45,31 @@ python -m venv venv
 
 No PowerShell:
 
-```powershell
+```
 venv\Scripts\Activate.ps1
 ```
 
 No Prompt de Comando:
 
-```cmd
+```
 venv\Scripts\activate
 ```
 
 ### 5. Instale as dependências
 
-```bash
+```
 pip install -r requirements.txt
 ```
 
 ### 6. Instale o pre-commit
 
-```bash
+```
 pip install pre-commit
 ```
 
 ### 7. Instale o hook
 
-```bash
+```
 pre-commit install
 ```
 
@@ -76,7 +77,7 @@ Após essa etapa, o hook estará configurado na máquina.
 
 Para verificar se o pre-commit está instalado:
 
-```bash
+```
 pre-commit --version
 ```
 
@@ -86,13 +87,13 @@ O Flake8 será executado automaticamente antes de cada commit.
 
 Com o ambiente virtual ativado, execute:
 
-```bash
+```
 python app.py
 ```
 
 A API estará disponível em:
 
-```text
+```
 http://127.0.0.1:5000
 ```
 
@@ -104,13 +105,13 @@ O projeto utiliza o **Flake8** para verificar problemas de estilo e possíveis e
 
 Para executar o Flake8 manualmente:
 
-```bash
+```
 flake8
 ```
 
 Para verificar a versão instalada:
 
-```bash
+```
 flake8 --version
 ```
 
@@ -120,7 +121,7 @@ O projeto utiliza o **pre-commit** para executar o Flake8 automaticamente antes 
 
 O fluxo funciona da seguinte forma:
 
-```text
+```
 git commit
     ↓
 pre-commit
@@ -147,7 +148,7 @@ O projeto utiliza um fluxo de trabalho baseado em **branches, Conventional Commi
 
 A partir da `main`:
 
-```bash
+```
 git checkout main
 git pull origin main
 git checkout -b feature/nome-da-alteracao
@@ -155,7 +156,7 @@ git checkout -b feature/nome-da-alteracao
 
 Exemplo:
 
-```bash
+```
 git checkout -b feature/qualidade-codigo
 ```
 
@@ -165,7 +166,7 @@ Implemente a funcionalidade, correção ou documentação necessária.
 
 ### 3. Adicione os arquivos
 
-```bash
+```
 git add .
 ```
 
@@ -173,13 +174,13 @@ git add .
 
 Utilize o padrão **Conventional Commits**:
 
-```bash
+```
 git commit -m "feat: adiciona nova funcionalidade"
 ```
 
 Exemplos:
 
-```text
+```
 feat: adiciona endpoint de chamados
 fix: corrige resposta do endpoint
 docs: atualiza README
@@ -190,7 +191,7 @@ O pre-commit executará o Flake8 automaticamente antes de finalizar o commit.
 
 ### 5. Envie a branch para o GitHub
 
-```bash
+```
 git push -u origin feature/nome-da-alteracao
 ```
 
@@ -200,7 +201,7 @@ Após enviar a branch para o GitHub, abra um **Pull Request** direcionando a bra
 
 O fluxo de contribuição é:
 
-```text
+```
 main
   │
   └──→ feature/nova-alteracao
@@ -225,13 +226,13 @@ O projeto utiliza o **Pytest** para executar os testes automatizados e verificar
 
 Para instalar as dependências de desenvolvimento, incluindo as ferramentas necessárias para os testes, execute:
 
-```bash
+```
 pip install -r requirements-dev.txt
 ```
 
 Para executar os testes automatizados e visualizar os resultados detalhados:
 
-```bash
+```
 pytest -v
 ```
 
@@ -243,7 +244,7 @@ A equipe definiu como meta mínima **85%** de cobertura de código para o projet
 
 Para verificar a cobertura e garantir que o limite mínimo seja atingido, execute:
 
-```bash
+```
 pytest --cov=app --cov-fail-under=85
 ```
 
@@ -260,7 +261,7 @@ O projeto utiliza o **GitHub Actions** para automatizar as verificações de qua
 
 A configuração da esteira de integração contínua está localizada no arquivo:
 
-```text
+```
 .github/workflows/ci.yml
 ```
 
@@ -281,8 +282,155 @@ A esteira realiza as seguintes verificações:
 
 O comando utilizado para validar a cobertura é:
 
-```bash
+```
 pytest --cov=app --cov-fail-under=85
 ```
 
 Se alguma das verificações configuradas falhar, a execução da esteira será sinalizada como falha no GitHub Actions.
+
+## 9. Endpoints da API
+
+A aplicação (`app.py`) expõe os seguintes endpoints, todos com o método `GET` e resposta em JSON:
+
+| Endpoint    | Descrição                                      |
+| ----------- | ---------------------------------------------- |
+| `/`         | Informa o nome do serviço e se ele está online |
+| `/status`   | Verifica a saúde da aplicação                  |
+| `/tickets`  | Lista os chamados cadastrados                  |
+| `/usuarios` | Lista os usuários cadastrados                  |
+| `/versao`   | Retorna a versão da API                        |
+
+### Exemplos de resposta
+
+`GET /`
+
+```json
+{
+  "servico": "OpsTrack API",
+  "status": "online"
+}
+```
+
+`GET /status`
+
+```json
+{
+  "status": "ok"
+}
+```
+
+`GET /tickets`
+
+```json
+{
+  "tickets": [
+    { "id": 1, "titulo": "Erro no login", "status": "aberto" },
+    { "id": 2, "titulo": "Problema no sistema", "status": "em andamento" },
+    { "id": 3, "titulo": "Solicitacao de acesso", "status": "fechado" }
+  ]
+}
+```
+
+`GET /usuarios`
+
+```json
+{
+  "usuarios": [
+    { "id": 1, "nome": "Ana" },
+    { "id": 2, "nome": "Carlos" }
+  ]
+}
+```
+
+`GET /versao`
+
+```json
+{
+  "versao": "1.0.0"
+}
+```
+
+Os dados de chamados e usuários são fixos (simulados) e não há banco de dados no projeto.
+
+Para testar os endpoints com a aplicação em execução:
+
+```
+curl http://127.0.0.1:5000/status
+```
+
+## 10. Executando com Docker
+
+O projeto possui um `Dockerfile` para executar a API em um contêiner. É necessário ter o [Docker](https://www.docker.com/) instalado.
+
+### Características da imagem
+
+- Imagem base `python:3.12-slim`.
+- Instala as dependências de `requirements.txt` e copia o `app.py` para o contêiner.
+- Executa a aplicação com um usuário sem privilégios (`appuser`).
+- Utiliza o **Gunicorn** como servidor da aplicação, na porta `8000`.
+- Possui um `HEALTHCHECK` que consulta o endpoint `/status` a cada 30 segundos.
+
+### 1. Construa a imagem
+
+```
+docker build -t opstrack-api .
+```
+
+### 2. Execute o contêiner
+
+```
+docker run -p 8000:8000 opstrack-api
+```
+
+A API estará disponível em:
+
+```
+http://localhost:8000
+```
+
+Ao executar com Docker, a porta é a `8000`. Ao executar com `python app.py`, a porta continua sendo a `5000`.
+
+O arquivo `.dockerignore` define o que não é enviado ao contexto de build da imagem.
+
+## 11. Estrutura do projeto
+
+```
+opstrack-api/
+├── .github/               # Configurações do GitHub (workflow de CI)
+├── tests/                 # Testes automatizados (conftest.py e test_api.py)
+├── .dockerignore          # Arquivos ignorados no build da imagem Docker
+├── .flake8                # Configuração do Flake8
+├── .gitignore             # Arquivos ignorados pelo Git
+├── .pre-commit-config.yaml # Configuração dos hooks do pre-commit
+├── Dockerfile             # Imagem Docker da aplicação
+├── LEIA-ME.txt            # Instruções do kit de testes automatizados
+├── README.md              # Documentação do projeto
+├── app.py                 # Aplicação Flask e definição dos endpoints
+├── ci.yml                 # Configuração da esteira de CI
+├── pytest.ini             # Configuração do Pytest
+├── requirements-dev.txt   # Dependências de desenvolvimento e testes
+├── requirements.txt       # Dependências da aplicação
+└── utils.py               # Funções utilitárias
+```
+
+### Funções utilitárias
+
+O arquivo `utils.py` contém a função `saudacao(nome)`, que recebe um nome e retorna a mensagem de saudação `Ola, <nome>`.
+
+## 12. Dependências
+
+As dependências da aplicação estão em `requirements.txt`:
+
+| Pacote       | Versão  |
+| ------------ | ------- |
+| Flask        | 3.1.3   |
+| Werkzeug     | 3.1.8   |
+| Jinja2       | 3.1.6   |
+| MarkupSafe   | 3.0.3   |
+| itsdangerous | 2.2.0   |
+| click        | 8.4.2   |
+| blinker      | 1.9.0   |
+| colorama     | 0.4.6   |
+| gunicorn     | 26.2.0  |
+
+As dependências de desenvolvimento e testes (como o Pytest) estão em `requirements-dev.txt`.
